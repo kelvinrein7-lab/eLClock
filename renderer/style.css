@@ -1,0 +1,80 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-app-region: drag;
+  cursor: grab;
+}
+
+#stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.digital-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-style: solid;
+  border-width: 1px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.time-row {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+#time-main {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+#time-ampm {
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.date-row {
+  white-space: nowrap;
+}
+
+.loc-row {
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.analog-panel {
+  position: relative;
+  border-radius: 50%;
+  border-style: solid;
+  border-width: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analog-panel canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+[hidden] {
+  display: none !important;
+}

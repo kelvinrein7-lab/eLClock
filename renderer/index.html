@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+<title>eL Clock</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="digital-view" class="digital-panel">
+      <div class="time-row">
+        <span id="time-main">00:00:00</span>
+        <span id="time-ampm"></span>
+      </div>
+      <div class="date-row" id="date-row">Thursday, 1 Jan 2026</div>
+      <div class="loc-row">🇱🇰 Colombo, Sri Lanka</div>
+    </div>
+
+    <div id="analog-view" class="analog-panel" hidden>
+      <canvas id="analog-canvas"></canvas>
+    </div>
+  </div>
+
+  <script src="themes.js"></script>
+  <script src="clock.js"></script>
+</body>
+</html>

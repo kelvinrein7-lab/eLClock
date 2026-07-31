@@ -1,0 +1,55 @@
+{
+  "name": "el-clock",
+  "productName": "eL Clock",
+  "version": "1.0.0",
+  "description": "Desktop widget showing the current time in Colombo, Sri Lanka - digital or analog, fully customizable.",
+  "main": "main.js",
+  "author": "kelvinrein7-lab",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "make-icon": "node build/make-icon.js"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "png-to-ico": "^2.1.8",
+    "pureimage": "^0.4.13"
+  },
+  "build": {
+    "appId": "com.kelvinrein.elclock",
+    "productName": "eL Clock",
+    "files": [
+      "main.js",
+      "preload.js",
+      "store.js",
+      "renderer/**/*",
+      "settings/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "eL-Clock-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "eL-Clock-Portable-${version}.exe"
+    }
+  }
+}
