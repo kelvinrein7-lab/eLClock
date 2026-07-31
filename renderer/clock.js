@@ -235,9 +235,36 @@
     window.elClock.openSettings();
   });
 
-  document.getElementById('settings-btn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    window.elClock.openSettings();
+  // Manual window dragging (no native OS drag-region: keeps right-click /
+  // double-click working as ordinary, undisturbed events).
+  let isDragging = false;
+  let lastScreenX = 0;
+  let lastScreenY = 0;
+
+  document.body.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    isDragging = true;
+    lastScreenX = e.screenX;
+    lastScreenY = e.screenY;
+    document.body.classList.add('dragging');
+    document.body.setPointerCapture(e.pointerId);
+  });
+
+  document.body.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.screenX - lastScreenX;
+    const dy = e.screenY - lastScreenY;
+    if (dx !== 0 || dy !== 0) {
+      window.elClock.moveWindowBy(dx, dy);
+      lastScreenX = e.screenX;
+      lastScreenY = e.screenY;
+    }
+  });
+
+  document.body.addEventListener('pointerup', (e) => {
+    isDragging = false;
+    document.body.classList.remove('dragging');
+    document.body.releasePointerCapture(e.pointerId);
   });
 
   init();

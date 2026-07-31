@@ -1,7 +1,7 @@
 {
   "name": "el-clock",
   "productName": "eL Clock",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Desktop widget showing the current time in Colombo, Sri Lanka - digital or analog, fully customizable.",
   "main": "main.js",
   "author": "kelvinrein7-lab",

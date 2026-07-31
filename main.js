@@ -210,3 +210,9 @@ ipcMain.handle('close-settings-window', () => {
 });
 
 ipcMain.handle('quit-app', () => app.quit());
+
+ipcMain.on('move-window-by', (_event, { dx, dy }) => {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const [x, y] = mainWindow.getPosition();
+  mainWindow.setPosition(Math.round(x + dx), Math.round(y + dy));
+});
