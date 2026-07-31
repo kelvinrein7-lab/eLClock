@@ -235,5 +235,10 @@
     window.elClock.openSettings();
   });
 
+  document.getElementById('settings-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    window.elClock.openSettings();
+  });
+
   init();
 })();
